@@ -1,6 +1,7 @@
 import './App.css'
 import { Routes, Route } from 'react-router';
-import { HomePage } from './pages/Homepage'
+import { HomePage } from './pages/HomePage';
+import { CheckoutPage } from './pages/CheckoutPage';
 
 function App() {
   return (
