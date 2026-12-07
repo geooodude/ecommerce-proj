@@ -1,5 +1,5 @@
 import './CheckoutPage.css';
-import './checkout/checkout-header.css';
+import './checkout/checkout-Header.css';
 import { CheckoutHeader } from './checkout/CheckoutHeader.jsx';
 
 export function CheckoutPage() {
@@ -7,6 +7,7 @@ export function CheckoutPage() {
     <>
         <title>Checkout</title>
         <CheckoutHeader />
+        <link rel="icon" type="image/svg+xml" href="../public/cart-favicon.png" />  
 
         <div className="checkout-page">
         <div className="page-title">Review your order</div>

@@ -1,4 +1,4 @@
-import './header.css';
+import './Header.css';
 import './TrackingPage.css';
 import { Header } from '../components/Header';
 
@@ -7,6 +7,8 @@ export function TrackingPage() {
         <>
             <title>Tracking</title>
             <Header />
+
+            <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
 
             <div className="tracking-page">
                 <div className="order-tracking">

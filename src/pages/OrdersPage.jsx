@@ -1,12 +1,13 @@
 import './OrdersPage.css';
 import { Header } from '../components/Header';
-import './header.css';
+import './Header.css';
 
 export function OrdersPage() {
     return (
         <>
             <title>Orders</title>
             <Header />
+            <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
 
             <div className="orders-page">
                 <div className="page-title">Your Orders</div>
