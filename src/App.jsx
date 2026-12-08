@@ -4,7 +4,7 @@ import { HomePage } from './pages/home/HomePage';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { CheckoutPage } from './pages/checkout/CheckoutPage';
-import { OrdersPage } from './pages/OrdersPage';
+import { OrdersPage } from './pages/orders/OrdersPage';
 import { TrackingPage } from './pages/TrackingPage';
 
 
@@ -12,11 +12,12 @@ function App() {
   const [cart, setCart] = useState([]);
 
   useEffect(() => {
-    axios.get('/api/cart-items?expand=product')
-      .then((response) => {
-        setCart(response.data);
-      });
-  }, [])
+    const getAppData = async () => {
+      const response = await axios.get('/api/cart-items?expand=product')
+      setCart(response.data);
+    };
+    getAppData();
+  }, []);
 
   return (
     <Routes>

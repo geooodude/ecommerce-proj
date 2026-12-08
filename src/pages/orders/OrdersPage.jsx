@@ -2,7 +2,7 @@ import './OrdersPage.css';
 import { Header } from '../../components/Header';
 import axios from 'axios';
 import { useState, useEffect, Fragment } from 'react';
-import './Header.css';
+import '../Header.css';
 import dayjs from 'dayjs';
 import { formatMoney } from '../../utils/money';
 
@@ -10,10 +10,11 @@ export function OrdersPage({ cart }) {
     const [orders, setOrders] = useState([]);
 
     useEffect(() => {
-        axios.get('/api/orders?expand=products')
-            .then((response) => {
-                setOrders(response.data)
-            });
+        const getOrderData = async () => {
+            const response = await axios.get('/api/orders?expand=products')
+            setOrders(response.data);
+        };
+        getOrderData();
     }, []);
 
     return (
