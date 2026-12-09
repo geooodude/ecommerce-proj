@@ -1,9 +1,20 @@
 import { formatMoney } from "../../utils/money";
+import { useState } from 'react';
+import axios from "axios";
 
-export function ProductsGrid({ products }) {
+export function ProductsGrid({ products, loadCart }) {
     return (
         <div className="products-grid">
             {products.map((product) => {
+                const [quantity, setQuantity] = useState(1);
+                const addToCart = async () => {
+                    axios.post('/api/cart-items', {
+                        productId: product.id,
+                        quantity
+                    });
+                    await loadCart();
+                };
+                
                 return (
                     <div key={product.id} className="product-container">
                         <div className="product-image-container">
@@ -28,7 +39,12 @@ export function ProductsGrid({ products }) {
                         </div>
 
                         <div className="product-quantity-container">
-                            <select>
+                            <select
+                                value={quantity}
+                                onChange={(event) => {
+                                    setQuantity(Number(event.target.value));
+                                }}
+                            >
                                 <option value="1">1</option>
                                 <option value="2">2</option>
                                 <option value="3">3</option>
@@ -49,7 +65,9 @@ export function ProductsGrid({ products }) {
                             Added
                         </div>
 
-                        <button className="add-to-cart-button button-primary">
+                        <button
+                            className="add-to-cart-button button-primary"
+                            onClick={addToCart}>
                             Add to Cart
                         </button>
                     </div>

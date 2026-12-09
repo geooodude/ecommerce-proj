@@ -10,21 +10,21 @@ import { TrackingPage } from './pages/TrackingPage';
 
 function App() {
   const [cart, setCart] = useState([]);
+  const loadCart = async () => {
+    const response = await axios.get('/api/cart-items?expand=product')
+    setCart(response.data);
+  };
 
   useEffect(() => {
-    const getAppData = async () => {
-      const response = await axios.get('/api/cart-items?expand=product')
-      setCart(response.data);
-    };
-    getAppData();
+    loadCart();
   }, []);
 
   return (
     <Routes>
-      <Route index element={<HomePage cart={cart} />} />
+      <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
       <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
       <Route path="/orders" element={<OrdersPage cart={cart}/>} />
-      <Route path="/tracking" element={<TrackingPage />} />
+      <Route path="/tracking/:orderId/:productId" element={<TrackingPage cart={cart}/>} />
       {/* <Route path="*" element={<NotFound />} /> */}
     </Routes>
   )
