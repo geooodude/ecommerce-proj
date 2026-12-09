@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 import axios from "axios";
 
-export function OrderSummary( { cart, deliveryOptions, loadCart }) {
+export function OrderSummary({ cart, deliveryOptions, loadCart }) {
     return (
         <div className="order-summary">
             {deliveryOptions.length > 0 && cart.map((cartItem) => {
@@ -10,6 +10,18 @@ export function OrderSummary( { cart, deliveryOptions, loadCart }) {
                     .find((deliveryOption) => {
                         return deliveryOption.id === cartItem.deliveryOptionId;
                     });
+
+                const deleteCartItem = async () => {
+                    await axios.delete(`/api/cart-items/${cartItem.productId}`);
+                    await loadCart();
+                }
+
+                // const updateCartItem = async () => {
+                //     await axios.put(`/api/cart-items/${cartItem.productId}`, {
+                //         deliveryOptionId: deliveryOption.id
+                //     });
+                //     await loadCart();
+                // }
 
                 return (
                     <div key={cartItem.productId} className="cart-item-container">
@@ -33,10 +45,17 @@ export function OrderSummary( { cart, deliveryOptions, loadCart }) {
                                     <span>
                                         Quantity: <span className="quantity-label">{cartItem.quantity}</span>
                                     </span>
-                                    <span className="update-quantity-link link-primary">
+                                    <span
+                                        className="update-quantity-link 
+                                        link-primary"
+                                        // onClick={updateCartItem}
+                                    >
                                         Update
                                     </span>
-                                    <span className="delete-quantity-link link-primary">
+                                    <span
+                                        onClick={deleteCartItem}
+                                        className="delete-quantity-link link-primary"
+                                    >
                                         Delete
                                     </span>
                                 </div>
@@ -61,10 +80,10 @@ export function OrderSummary( { cart, deliveryOptions, loadCart }) {
                                     };
 
                                     return (
-                                        <div 
-                                        key={deliveryOption.id} 
-                                        className="delivery-option"
-                                        onClick={updateDeliveryOption}
+                                        <div
+                                            key={deliveryOption.id}
+                                            className="delivery-option"
+                                            onClick={updateDeliveryOption}
                                         >
                                             <input type="radio"
                                                 checked={deliveryOption.id === cartItem.deliveryOptionId}
