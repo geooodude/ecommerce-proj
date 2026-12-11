@@ -7,14 +7,19 @@ export function ProductsGrid({ products, loadCart }) {
         <div className="products-grid">
             {products.map((product) => {
                 const [quantity, setQuantity] = useState(1);
+                const [added, setAdded] = useState(false);
                 const addToCart = async () => {
                     axios.post('/api/cart-items', {
                         productId: product.id,
                         quantity
                     });
                     await loadCart();
+                    setAdded(true);
+                    setTimeout(() => {
+                        setAdded(false);
+                    }, 2000);
                 };
-                
+
                 return (
                     <div key={product.id} className="product-container">
                         <div className="product-image-container">
@@ -60,7 +65,7 @@ export function ProductsGrid({ products, loadCart }) {
 
                         <div className="product-spacer"></div>
 
-                        <div className="added-to-cart">
+                        <div className="added-to-cart" style={{ opacity: added ? 1 : 0 }}>
                             <img src="images/icons/checkmark.png" />
                             Added
                         </div>
